@@ -4,7 +4,7 @@
   "description": "Run WireMock with JavaScript/TypeScript tests using Testcontainers for Node.js",
   "type": "module",
   "dependencies": {
-    "testcontainers": "^10.2.1"
+    "testcontainers": "^11.11.0"
   },
   "source": "src/index.js",
   "main": "dist/index.mjs",

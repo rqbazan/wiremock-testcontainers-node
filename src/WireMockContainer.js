@@ -1,32 +1,22 @@
-import { GenericContainer, AbstractStartedContainer } from "testcontainers";
+import { GenericContainer } from 'testcontainers';
+import { StartedWireMockContainer } from './StartedWireMockContainer';
+
 export class WireMockContainer extends GenericContainer {
   constructor() {
-    super("wiremock/wiremock");
+    super('wiremock/wiremock');
   }
+
   withMapping(mapping) {
     super.withCopyFilesToContainer([
       {
         source: mapping,
-        target: "/home/wiremock/mappings/hello_world.json",
+        target: '/home/wiremock/mappings/hello_world.json',
       },
     ]);
     return this;
   }
+
   async start() {
     return new StartedWireMockContainer(await super.start());
-  }
-}
-export class StartedWireMockContainer extends AbstractStartedContainer {
-  constructor(startedTestContainer) {
-    super(startedTestContainer);
-  }
-  withMapping(mapping) {
-    super.copyFilesToContainer([
-      {
-        source: mapping,
-        target: "/home/wiremock/mappings/hello_world.json",
-      },
-    ]);
-    return this;
   }
 }
